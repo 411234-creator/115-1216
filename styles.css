@@ -1,0 +1,334 @@
+:root {
+  --ink: #171916;
+  --muted: #777a74;
+  --line: #dedfd9;
+  --paper: #f4f3ef;
+  --surface: #fbfbf8;
+  --sage: #9aaa91;
+  --sage-dark: #64745d;
+  --gold: #c7a96a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 50% 55%, rgba(154, 170, 145, .11), transparent 24rem),
+    var(--paper);
+  font-family: "DM Sans", "Noto Sans TC", sans-serif;
+}
+
+button, a { font: inherit; }
+button { cursor: pointer; }
+
+.app {
+  width: min(1120px, calc(100% - 48px));
+  min-height: 100vh;
+  margin: 0 auto;
+  display: grid;
+  grid-template-rows: 82px 110px 1fr 108px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: inherit;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+
+.brand-mark {
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  position: relative;
+}
+
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  left: 6px;
+  top: 6px;
+}
+
+.topbar-actions, .balance { display: flex; align-items: center; }
+.topbar-actions { gap: 16px; }
+.balance { gap: 7px; font-weight: 700; }
+.coin { color: var(--gold); }
+
+.icon-button, .history-button {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+.icon-button {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+
+.icon-button svg, .history-button svg {
+  width: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.eyebrow {
+  margin: 0 0 7px;
+  color: var(--sage-dark);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .18em;
+}
+
+h1 { margin: 0; font-size: clamp(28px, 4vw, 44px); letter-spacing: -.035em; }
+
+.history-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #5d6058;
+  font-size: 14px;
+}
+
+.draw-stage {
+  min-height: 430px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  perspective: 1000px;
+}
+
+.card-slot {
+  width: 230px;
+  height: 318px;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 22px 22px rgba(48, 52, 44, .13));
+  transform-style: preserve-3d;
+}
+
+.card-slot.revealing { animation: flipCard .75s cubic-bezier(.2,.75,.25,1) both; }
+.card-slot.revealed { transform: rotateY(0deg); }
+
+.card-back, .drawn-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 15px;
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.card-back {
+  display: grid;
+  place-items: center;
+  background: #6f8068;
+  border: 7px solid #f8f8f4;
+  outline: 1px solid rgba(38, 47, 34, .2);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.35);
+}
+
+.card-pattern {
+  position: absolute;
+  inset: 13px;
+  border: 1px solid rgba(255,255,255,.5);
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 12px, rgba(255,255,255,.06) 12px 13px),
+    repeating-linear-gradient(-45deg, transparent 0 12px, rgba(255,255,255,.06) 12px 13px);
+}
+
+.card-logo {
+  width: 74px;
+  height: 74px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: 50%;
+}
+.card-logo span {
+  width: 36px;
+  height: 36px;
+  border: 1px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 8px rgba(255,255,255,.08);
+}
+
+.drawn-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 7px solid #f8f8f4;
+  outline: 1px solid rgba(38, 47, 34, .12);
+  padding: 14px;
+  text-align: center;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+}
+
+.card-slot.revealing .drawn-card { backface-visibility: visible; }
+
+.card-art {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--card-color);
+  color: white;
+  font-size: 62px;
+  font-family: Georgia, serif;
+}
+
+.card-meta { padding: 15px 4px 4px; }
+.card-rarity { color: var(--card-color); font-size: 10px; font-weight: 700; letter-spacing: .16em; }
+.card-name { margin: 5px 0 3px; font-family: "Noto Sans TC", serif; font-size: 20px; }
+.card-message { margin: 0; color: var(--muted); font-size: 12px; }
+
+.deck-decorator {
+  position: absolute;
+  width: 230px;
+  height: 318px;
+  border: 1px solid #d2d4cd;
+  border-radius: 15px;
+  transform: translate(10px, 8px) rotate(2deg);
+  z-index: 1;
+}
+
+.draw-copy { margin-top: 23px; text-align: center; }
+.draw-copy h2 { margin: 0 0 5px; font-size: 18px; }
+.draw-copy p { margin: 0; color: var(--muted); font-size: 13px; }
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid var(--line);
+}
+
+.draw-button {
+  width: 280px;
+  height: 54px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ink);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px 0 24px;
+  font-weight: 700;
+  transition: transform .18s ease, background .18s ease;
+}
+.draw-button:hover { background: #30332e; transform: translateY(-2px); }
+.draw-button:active { transform: translateY(0); }
+.draw-button:disabled { cursor: wait; opacity: .65; transform: none; }
+.cost {
+  height: 34px;
+  min-width: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 6px;
+  background: rgba(255,255,255,.1);
+  font-size: 13px;
+}
+
+.drawer {
+  position: fixed;
+  z-index: 20;
+  right: 0;
+  top: 0;
+  width: min(380px, 92vw);
+  height: 100vh;
+  background: var(--surface);
+  box-shadow: -18px 0 50px rgba(38,41,35,.12);
+  transform: translateX(105%);
+  transition: transform .28s ease;
+  padding: 28px;
+}
+.drawer.open { transform: translateX(0); }
+.drawer-head { display: flex; justify-content: space-between; align-items: center; }
+.drawer-head h2 { margin: 0; font-size: 22px; }
+.history-list { margin-top: 24px; display: grid; gap: 10px; }
+.empty-history { color: var(--muted); text-align: center; margin-top: 70px; }
+.history-item {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.history-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 6px; background: var(--card-color); color: white; }
+.history-name { font-weight: 700; font-size: 14px; }
+.history-rarity { color: var(--card-color); font-size: 10px; margin-top: 4px; }
+.history-time { color: var(--muted); font-size: 11px; }
+.scrim {
+  position: fixed;
+  z-index: 19;
+  inset: 0;
+  background: rgba(23,25,22,.22);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .28s ease;
+}
+.scrim.open { opacity: 1; pointer-events: auto; }
+
+@keyframes flipCard {
+  0% { transform: rotateY(0) scale(.9); }
+  45% { transform: rotateY(90deg) scale(.96); }
+  55% { transform: rotateY(90deg) scale(.96); }
+  100% { transform: rotateY(180deg) scale(1); }
+}
+
+@media (max-width: 700px) {
+  .app { width: calc(100% - 32px); grid-template-rows: 72px 96px 1fr 92px; }
+  .hero h1 { font-size: 30px; }
+  .history-button { font-size: 0; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; justify-content: center; }
+  .draw-stage { min-height: 380px; }
+  .card-slot, .deck-decorator { width: 210px; height: 290px; }
+  .draw-button { width: min(280px, 100%); }
+}
+
+@media (max-height: 760px) {
+  .app { grid-template-rows: 68px 88px 1fr 84px; }
+  .draw-stage { min-height: 360px; }
+  .card-slot, .deck-decorator { width: 190px; height: 260px; }
+  .draw-copy { margin-top: 14px; }
+}

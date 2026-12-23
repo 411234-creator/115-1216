@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card Flow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="回到首頁">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>CARD FLOW</span>
+      </a>
+      <div class="topbar-actions">
+        <span class="balance"><span class="coin" aria-hidden="true">◆</span><span id="creditCount">12</span></span>
+        <button class="icon-button" id="soundButton" type="button" aria-label="切換音效" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5l4.5 4V5Zm4.5 3.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="pageTitle">
+      <div>
+        <p class="eyebrow">DAILY DRAW</p>
+        <h1 id="pageTitle">探索今日的卡牌</h1>
+      </div>
+      <button class="history-button" id="historyButton" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5M12 7v5l3 2"/></svg>
+        抽卡紀錄
+      </button>
+    </section>
+
+    <section class="draw-stage" id="drawStage" aria-live="polite">
+      <div class="deck-decorator" aria-hidden="true"></div>
+      <article class="card-slot" id="cardSlot">
+        <div class="card-back">
+          <div class="card-pattern"></div>
+          <div class="card-logo"><span></span></div>
+        </div>
+      </article>
+      <div class="draw-copy" id="drawCopy">
+        <h2>準備抽取命運卡</h2>
+        <p>每張卡都有不同的故事與靈感</p>
+      </div>
+    </section>
+
+    <section class="controls">
+      <button class="draw-button" id="drawButton" type="button">
+        <span>開始抽卡</span>
+        <span class="cost"><span class="coin">◆</span> 1</span>
+      </button>
+    </section>
+  </main>
+
+  <aside class="drawer" id="historyDrawer" aria-hidden="true" aria-labelledby="historyTitle">
+    <div class="drawer-head">
+      <h2 id="historyTitle">抽卡紀錄</h2>
+      <button class="icon-button close-button" id="closeHistory" type="button" aria-label="關閉紀錄">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="history-list" id="historyList">
+      <p class="empty-history">還沒有抽到卡牌</p>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
